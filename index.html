@@ -292,7 +292,7 @@
 
         /* בית היציקה: a sheet of graph paper with a word whose weight keeps changing (the mouse takes over on a computer) */
         .t-font {
-            grid-column: span 4;
+            grid-column: span 3;
             padding: 0;
             flex-direction: row;
             background-color: #fbfcfd;
@@ -310,6 +310,26 @@
         .t-font svg .cap { stroke: #0a7fbd; stroke-width: 3; stroke-dasharray: 10 8; opacity: 0.6; }
         .t-font .readout { position: absolute; left: 18px; bottom: 10px; font: 500 0.78rem ui-monospace, Menlo, monospace; color: #6d6a64; direction: rtl; }
         .t-font .readout b { color: #c4136b; font-weight: 600; }
+
+        /* לומדים: a flashcard from the study app that turns over */
+        .t-study { background: #1d2142; border-color: #1d2142; color: #fff; }
+        .t-study .k { color: #aab0d6; }
+        .t-study .go { color: #ff8a8e; position: relative; z-index: 2; }
+        .t-study .txt { position: relative; z-index: 2; }
+        .t-study .deck { position: absolute; left: 18px; bottom: 46px; width: 58%; max-width: 170px; aspect-ratio: 1.45; perspective: 700px; }
+        .t-study .deck::before { content: ""; position: absolute; inset: 0; border-radius: 14px; background: #ffd84d; transform: rotate(-8deg) translate(-6px, 6px); }
+        .t-study .flip { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotate(4deg); animation: study-flip 7s ease-in-out infinite; }
+        .t-study .face { position: absolute; inset: 0; border-radius: 14px; background: #fff; color: #1d2142; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8px; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 12px 26px rgba(0,0,0,0.35); }
+        .t-study .face b { font-size: 1rem; font-weight: 800; line-height: 1.2; }
+        .t-study .face small { font-size: 0.68rem; color: #646c92; margin-top: 4px; line-height: 1.3; }
+        .t-study .face i { position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: #ff5a5f; }
+        .t-study .back { transform: rotateY(180deg); background: #fff4f4; }
+        @keyframes study-flip { 0%, 38% { transform: rotate(4deg) rotateY(0); } 50%, 88% { transform: rotate(4deg) rotateY(180deg); } 100% { transform: rotate(4deg) rotateY(360deg); } }
+        @media (hover: hover) {
+            .t-study .flip { animation: none; transition: transform 0.6s cubic-bezier(.2,.8,.2,1); }
+            .t-study:hover .flip { transform: rotate(4deg) rotateY(180deg); }
+        }
+        @media (prefers-reduced-motion: reduce) { .t-study .flip { animation: none; } }
 
         /* ── word stickers around the headline (drag them) ── */
         .sticker {
@@ -517,6 +537,8 @@
             .t-words .fan { height: 150px; }
             .t-font { grid-column: span 2; grid-row: span 2; flex-direction: column; }
             .t-font .txt { flex: none; padding: 18px 18px 0; }
+            .t-study { grid-column: span 2; }
+            .t-study .deck { width: 42%; bottom: 20px; }
         }
         @media (max-width: 600px) {
             .st-frame { width: 100vw; border-radius: 0; height: 100vh; height: 100dvh; }
@@ -634,6 +656,17 @@
                 <span class="go">לבנות פונט ←</span>
             </div>
             <div class="sheet"><svg aria-hidden="true"></svg><span class="readout"></span></div>
+        </a>
+        <a class="tile t-study" href="study/" data-cursor="ללמוד ←" data-reveal>
+            <div class="txt">
+                <div class="k">משחק לימוד שבניתי</div>
+                <h3>לומדים</h3>
+            </div>
+            <div class="deck" aria-hidden="true"><div class="flip">
+                <div class="face"><i></i><b>אכרומטופסיה</b><small>מה זה?</small></div>
+                <div class="face back"><b>אובדן ראיית צבע</b><small>תנועה שמורה · V4</small></div>
+            </div></div>
+            <span class="go">לתרגל נוירו ←</span>
         </a>
     </div>
 </section>
