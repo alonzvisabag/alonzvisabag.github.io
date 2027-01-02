@@ -292,7 +292,7 @@
 
         /* בית היציקה: a sheet of graph paper with a word whose weight keeps changing (the mouse takes over on a computer) */
         .t-font {
-            grid-column: span 3;
+            grid-column: span 4;
             padding: 0;
             flex-direction: row;
             background-color: #fbfcfd;
@@ -312,7 +312,8 @@
         .t-font .readout b { color: #c4136b; font-weight: 600; }
 
         /* לומדים: a flashcard from the study app that turns over */
-        .t-study { background: #1d2142; border-color: #1d2142; color: #fff; }
+        .t-study { grid-column: span 2; background: #1d2142; border-color: #1d2142; color: #fff; }
+        .t-study .txt p { color: #aab0d6; max-width: 48%; }
         .t-study .k { color: #aab0d6; }
         .t-study .go { color: #ff8a8e; position: relative; z-index: 2; }
         .t-study .txt { position: relative; z-index: 2; }
@@ -330,6 +331,14 @@
             .t-study:hover .flip { transform: rotate(4deg) rotateY(180deg); }
         }
         @media (prefers-reduced-motion: reduce) { .t-study .flip { animation: none; } }
+
+        /* Sapa: the phone as a remote, a couch that bobs a little */
+        .t-sapa { grid-column: span 2; background: #10211c; border-color: #10211c; color: #f5ecdc; }
+        .t-sapa .k, .t-sapa p { color: #a9bdb3; }
+        .t-sapa .txt { position: relative; z-index: 2; max-width: 56%; }
+        .t-sapa .go { color: #ff8352; position: relative; z-index: 2; }
+        .t-sapa img { position: absolute; left: 22px; top: 50%; width: 38%; max-width: 150px; translate: 0 -50%; rotate: -6deg; transition: rotate 0.4s cubic-bezier(.2,.9,.3,1.3), scale 0.4s; filter: drop-shadow(0 14px 18px rgba(0,0,0,0.35)); }
+        .t-sapa:hover img { rotate: 2deg; scale: 1.06; }
 
         /* ── word stickers around the headline (drag them) ── */
         .sticker {
@@ -537,7 +546,8 @@
             .t-words .fan { height: 150px; }
             .t-font { grid-column: span 2; grid-row: span 2; flex-direction: column; }
             .t-font .txt { flex: none; padding: 18px 18px 0; }
-            .t-study { grid-column: span 2; }
+            .t-study, .t-sapa { grid-column: span 2; }
+            .t-sapa img { width: 30%; }
             .t-study .deck { width: 42%; bottom: 20px; }
         }
         @media (max-width: 600px) {
@@ -661,12 +671,22 @@
             <div class="txt">
                 <div class="k">משחק לימוד שבניתי</div>
                 <h3>לומדים</h3>
+                <p>משחקים ללימוד נוירופסיכולוגיה: שאלות, קלפים ומבחן מדומה.</p>
             </div>
             <div class="deck" aria-hidden="true"><div class="flip">
                 <div class="face"><i></i><b>אכרומטופסיה</b><small>מה זה?</small></div>
                 <div class="face back"><b>אובדן ראיית צבע</b><small>תנועה שמורה · V4</small></div>
             </div></div>
             <span class="go">לתרגל נוירו ←</span>
+        </a>
+        <a class="tile t-sapa" href="sapa/" data-cursor="להורדה ←" data-reveal>
+            <div class="txt">
+                <div class="k">תוכנה שבניתי</div>
+                <h3>Sapa</h3>
+                <p>המחשב מחובר לטלוויזיה, ואתם על הספה. הפלאפון הופך לשלט שלו.</p>
+            </div>
+            <img src="sapa/couch.svg" alt="" aria-hidden="true">
+            <span class="go">להורדה ←</span>
         </a>
     </div>
 </section>
