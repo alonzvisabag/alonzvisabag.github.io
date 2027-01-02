@@ -18,7 +18,7 @@
 :root { --green: #10211c; --raised: #1c352c; --cream: #f5ecdc; --dim: #a9bdb3; --orange: #ff8352; }
 * { box-sizing: border-box; margin: 0; }
 body { background: var(--green); color: var(--cream); font: 400 1.06rem/1.6 Rubik, "Segoe UI", sans-serif; }
-main { max-width: 720px; margin: 0 auto; padding: 48px 22px 80px; }
+main { max-width: 720px; margin: 0 auto; padding: 48px 22px 64px; }
 header { text-align: center; }
 header img { width: 128px; height: 128px; border-radius: 30px; }
 h1 { font-size: clamp(2.3rem, 9vw, 4rem); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; margin: 22px 0 14px; text-wrap: balance; }
@@ -35,18 +35,8 @@ ol li::before { content: counter(n); width: 44px; height: 44px; border-radius: 5
 ol b { font-weight: 700; }
 ol p, dd { color: var(--dim); }
 dt { font-weight: 700; margin-top: 18px; }
-.terms-line { color: var(--dim); font-size: .8rem; margin-top: 10px; }
-.terms-line button { background: none; border: 0; padding: 0; color: var(--cream); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-#terms { margin: auto; width: min(640px, calc(100vw - 24px)); max-height: calc(100dvh - 40px); border: 1px solid var(--raised); border-radius: 20px; padding: 0; background: var(--green); color: var(--cream); }
-#terms::backdrop { background: rgba(0,0,0,.7); }
-#terms .in { padding: 26px 24px 22px; }
-#terms h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
-#terms .upd { color: var(--dim); font-size: .85rem; margin-bottom: 16px; }
-#terms ol { gap: 12px; }
-#terms ol li { grid-template-columns: 30px 1fr; gap: 10px; font-size: .95rem; color: var(--dim); }
-#terms ol li::before { width: 30px; height: 30px; font-size: .85rem; }
-#terms ol li b { color: var(--cream); }
-#terms .close { margin-top: 20px; width: 100%; }
+footer { margin-top: 60px; color: var(--dim); font-size: .92rem; text-align: center; }
+footer a { color: var(--cream); }
 [hidden] { display: none !important; }
 </style>
 </head>
@@ -59,19 +49,17 @@ dt { font-weight: 700; margin-top: 18px; }
     <div id="computer">
       <a class="get" href="Sapa.exe" download>להורדה למחשב</a>
       <p class="small">Windows 10 או 11 · 10MB · חינם · גרסת ניסיון</p>
-      <p class="terms-line">ההורדה וההתקנה מהוות הסכמה ל<button type="button" data-terms>תנאי השימוש</button></p>
     </div>
     <div id="phone" hidden>
       <button class="get" type="button" id="send">לשלוח את הלינק למחשב</button>
       <p class="small" id="sent">מתקינים במחשב. בפלאפון לא מתקינים כלום.<br><a href="Sapa.exe" download>להוריד לכאן בכל זאת</a></p>
-      <p class="terms-line">ההורדה וההתקנה מהוות הסכמה ל<button type="button" data-terms>תנאי השימוש</button></p>
     </div>
   </header>
 
   <h2>שלושה צעדים</h2>
   <ol>
     <li><div><b>מורידים ופותחים את הקובץ במחשב.</b>
-      <p>Windows יציג אזהרה, כי הקובץ עוד לא חתום דיגיטלית. כדי להמשיך: ״מידע נוסף״ ואז ״הפעל בכל זאת״.</p></div></li>
+      <p>Windows יציג אזהרה, כי הקובץ עוד לא חתום דיגיטלית. אם קיבלתם את הלינק מאלון: ״מידע נוסף״ ואז ״הפעל בכל זאת״.</p></div></li>
     <li><div><b>מאשרים את חומת האש.</b>
       <p>Windows ישאל אם לתת ל-Sapa גישה לרשת. בלי זה הפלאפון לא יצליח להגיע למחשב.</p></div></li>
     <li><div><b>סורקים את הקוד שעל המסך עם המצלמה.</b>
@@ -80,38 +68,19 @@ dt { font-weight: 700; margin-top: 18px; }
 
   <h2>טוב לדעת</h2>
   <dl>
-    <dt>רק ברשת הביתית</dt>
-    <dd>החיבור בין הפלאפון למחשב עוד לא מוצפן. לא להפעיל ב-Wi-Fi ציבורי, ולא להקליד סיסמאות דרך השלט.</dd>
+    <dt>מה רואים ברשת</dt>
+    <dd>ההקלדות, התנועות ותמונת המסך עוברות מוצפנות. ובכל זאת, רק ברשת שאתם סומכים עליה ולא ב-Wi-Fi ציבורי: מי ששולט ברשת יכול להחליף את דף השלט עצמו. סיסמאות עדיף להקליד במחשב.</dd>
     <dt>מי יכול לשלוט במחשב</dt>
     <dd>רק פלאפון שסרק את הקוד. כל קוד עובד פעם אחת, וכפתור בחלון מנתק את כולם.</dd>
     <dt>איך מפסיקים</dt>
     <dd>סוגרים את החלון של Sapa, והשלט מפסיק לעבוד. היא לא עולה לבד עם המחשב.</dd>
     <dt>איך מוחקים</dt>
-    <dd>סוגרים אותה ומוחקים את הקובץ שהורדתם, ואת התיקיות <bdi dir="ltr">%LOCALAPPDATA%\Sapa</bdi> ו-<bdi dir="ltr">%USERPROFILE%\.sapa</bdi>.</dd>
+    <dd>סוגרים אותה ומוחקים את הקובץ שהורדתם, ואת התיקייה <bdi dir="ltr">%LOCALAPPDATA%\Sapa</bdi>.</dd>
   </dl>
 
+  <footer>ניסיתם? ספרו לי מה עבד ומה עצבן. <a href="https://alonzvisabag.github.io/#chat">אלון צבי סבג</a></footer>
 </main>
-
-<dialog id="terms" aria-labelledby="terms-title">
-  <div class="in">
-    <h3 id="terms-title" tabindex="-1" autofocus style="outline:none">תנאי שימוש</h3>
-    <p class="upd">עודכן בינואר 2027</p>
-    <ol>
-      <li><div><b>הסכמה.</b> הורדת התוכנה Sapa, התקנתה או השימוש בה מהווים הסכמה מלאה לתנאים אלה. מי שאינו מסכים להם אינו רשאי להוריד את התוכנה או להשתמש בה.</div></li>
-      <li><div><b>ללא תשלום וללא אחריות.</b> התוכנה ניתנת ללא תשלום, כגרסת ניסיון, כמות שהיא (<bdi dir="ltr">AS&nbsp;IS</bdi>). אין כל התחייבות או אחריות, מפורשת או משתמעת, לכך שהתוכנה תפעל כראוי, ללא תקלות, באופן רציף או מאובטח, או שתתאים למטרה מסוימת.</div></li>
-      <li><div><b>הגבלת אחריות.</b> במידה המרבית המותרת לפי דין, יוצר התוכנה לא יישא באחריות לכל נזק, ישיר או עקיף, שייגרם בקשר עם התוכנה, לרבות נזק למחשב או לציוד, אובדן מידע, תקלה, חדירה למחשב או גישה לא מורשית אליו, והפסד כספי.</div></li>
-      <li><div><b>אבטחה.</b> החיבור בין הפלאפון למחשב אינו מוצפן. יש להשתמש בתוכנה ברשת ביתית פרטית בלבד, ולא להקליד דרכה סיסמאות או מידע רגיש. האחריות לאבטחת הרשת, המחשב והמידע שעליו חלה על המשתמש בלבד.</div></li>
-      <li><div><b>שימוש מותר בלבד.</b> מותר להתקין את התוכנה רק על מחשב שבבעלות המשתמש, או באישור מפורש של בעל המחשב. חל איסור להשתמש בתוכנה לשליטה במחשב של אדם אחר ללא הסכמתו, או לכל מטרה אחרת שאינה חוקית. המשתמש אחראי באופן בלעדי לכל שימוש שנעשה בתוכנה על ידו או באמצעות המחשב שלו.</div></li>
-      <li><div><b>פרטיות.</b> התוכנה אינה שולחת מידע ליוצר התוכנה או לכל שרת באינטרנט, ופועלת בין המחשב לפלאפון ברשת המקומית בלבד. לצורך פעולת השלט מועברות לפלאפון תמונות של חלק מהמסך. רשימת הפלאפונים המחוברים נשמרת במחשב בלבד.</div></li>
-      <li><div><b>שיפוי.</b> המשתמש מתחייב לשפות את יוצר התוכנה בגין כל תביעה, דרישה או הוצאה שייגרמו לו עקב שימוש בתוכנה בניגוד לתנאים אלה או בניגוד לדין.</div></li>
-      <li><div><b>שינויים.</b> התוכנה ותנאים אלה עשויים להשתנות, והפצת התוכנה עשויה להיפסק, בכל עת וללא הודעה מוקדמת.</div></li>
-      <li><div><b>דין וסמכות.</b> על תנאים אלה יחולו דיני מדינת ישראל, והסמכות הבלעדית נתונה לבתי המשפט המוסמכים בישראל. אין באמור כדי לגרוע מזכויות שלפי דין לא ניתן לוותר עליהן.</div></li>
-    </ol>
-    <form method="dialog"><button class="get close">הבנתי</button></form>
-  </div>
-</dialog>
 <script>
-document.querySelectorAll("[data-terms]").forEach(b => b.onclick = () => document.getElementById("terms").showModal());
 const onPhone = /iPhone|iPad|Android/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 document.getElementById("computer").hidden = onPhone;
 document.getElementById("phone").hidden = !onPhone;
