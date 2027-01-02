@@ -1,0 +1,22 @@
+# Publishes sapa/Sapa.exe as a GitHub Release whenever sapa/version.txt changes, so that GitHub counts the downloads.
+name: Sapa release
+on:
+  push:
+    branches: [main]
+    paths: [sapa/version.txt, .github/workflows/sapa-release.yml]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(tr -d '[:space:]' < sapa/version.txt)
+          [[ $version =~ ^[0-9]+(\.[0-9]+)+$ ]] || { echo "not a version number"; exit 1; }
+          tag=sapa-$version
+          if gh release view "$tag" > /dev/null 2>&1; then echo "$tag is already out"; exit 0; fi
+          gh release create "$tag" sapa/Sapa.exe --target "$GITHUB_SHA" --title "Sapa $version" --latest \
+            --notes "Windows 10/11, 64-bit. SHA-256: $(sha256sum sapa/Sapa.exe | cut -d' ' -f1)"
