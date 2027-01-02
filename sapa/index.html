@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sapa · השלט כבר ביד שלך</title>
+<meta name="description" content="הפלאפון הופך לשלט של המחשב. בלי אפליקציה ובלי הרשמה.">
+<meta property="og:title" content="Sapa · השלט כבר ביד שלך">
+<meta property="og:description" content="הפלאפון הופך לשלט של המחשב. בלי אפליקציה ובלי הרשמה.">
+<meta property="og:image" content="https://alonzvisabag.github.io/sapa/icon.png">
+<meta property="og:url" content="https://alonzvisabag.github.io/sapa/">
+<meta name="theme-color" content="#10211c">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --green: #10211c; --raised: #1c352c; --cream: #f5ecdc; --dim: #a9bdb3; --orange: #ff8352; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--green); color: var(--cream); font: 400 1.06rem/1.6 Rubik, "Segoe UI", sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 48px 22px 64px; }
+header { text-align: center; }
+header img { width: 128px; height: 128px; border-radius: 30px; }
+h1 { font-size: clamp(2.3rem, 9vw, 4rem); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; margin: 22px 0 14px; text-wrap: balance; }
+.lead { color: var(--dim); font-size: 1.15rem; max-width: 30em; margin: 0 auto 30px; text-wrap: pretty; }
+.get { display: inline-block; border: 0; border-radius: 18px; padding: 17px 34px; background: var(--orange); color: var(--green); font: 700 1.2rem Rubik, "Segoe UI", sans-serif; text-decoration: none; cursor: pointer; }
+.get:hover { background: #ff9a70; }
+:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+.small { color: var(--dim); font-size: .95rem; margin-top: 14px; }
+.small a { color: var(--cream); }
+h2 { font-size: 1.45rem; font-weight: 700; margin: 56px 0 18px; }
+ol { list-style: none; padding: 0; counter-reset: n; display: grid; gap: 22px; }
+ol li { counter-increment: n; display: grid; grid-template-columns: 44px 1fr; gap: 16px; }
+ol li::before { content: counter(n); width: 44px; height: 44px; border-radius: 50%; background: var(--raised); color: var(--orange); font-weight: 700; display: grid; place-items: center; }
+ol b { font-weight: 700; }
+ol p, dd { color: var(--dim); }
+dt { font-weight: 700; margin-top: 18px; }
+footer { margin-top: 60px; color: var(--dim); font-size: .92rem; text-align: center; }
+footer a { color: var(--cream); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="couch.svg" alt="הלוגו של Sapa: ספה עם כפתור פליי">
+    <h1>השלט כבר ביד&nbsp;שלך</h1>
+    <p class="lead">המחשב מחובר לטלוויזיה, ואתם על הספה. Sapa הופכת את הפלאפון לשלט שלו: עצירה, ווליום, עכבר, מקלדת וחיפוש.</p>
+    <div id="computer">
+      <a class="get" href="Sapa.exe" download>להורדה למחשב</a>
+      <p class="small">Windows 10 או 11 · 10MB · חינם · גרסת ניסיון</p>
+    </div>
+    <div id="phone" hidden>
+      <button class="get" type="button" id="send">לשלוח את הלינק למחשב</button>
+      <p class="small" id="sent">מתקינים במחשב. בפלאפון לא מתקינים כלום.<br><a href="Sapa.exe" download>להוריד לכאן בכל זאת</a></p>
+    </div>
+  </header>
+
+  <h2>שלושה צעדים</h2>
+  <ol>
+    <li><div><b>מורידים ופותחים את הקובץ במחשב.</b>
+      <p>Windows יציג אזהרה, כי הקובץ עוד לא חתום דיגיטלית. אם קיבלתם את הלינק מאלון: ״מידע נוסף״ ואז ״הפעל בכל זאת״.</p></div></li>
+    <li><div><b>מאשרים את חומת האש.</b>
+      <p>Windows ישאל אם לתת ל-Sapa גישה לרשת. בלי זה הפלאפון לא יצליח להגיע למחשב.</p></div></li>
+    <li><div><b>סורקים את הקוד שעל המסך עם המצלמה.</b>
+      <p>השלט נפתח בדפדפן. הפלאפון והמחשב צריכים להיות על אותה רשת Wi-Fi.</p></div></li>
+  </ol>
+
+  <h2>טוב לדעת</h2>
+  <dl>
+    <dt>רק ברשת הביתית</dt>
+    <dd>החיבור בין הפלאפון למחשב עוד לא מוצפן. לא להפעיל ב-Wi-Fi ציבורי, ולא להקליד סיסמאות דרך השלט.</dd>
+    <dt>מי יכול לשלוט במחשב</dt>
+    <dd>רק פלאפון שסרק את הקוד. כל קוד עובד פעם אחת, וכפתור בחלון מנתק את כולם.</dd>
+    <dt>איך מפסיקים</dt>
+    <dd>סוגרים את החלון של Sapa, והשלט מפסיק לעבוד. היא לא עולה לבד עם המחשב.</dd>
+    <dt>איך מוחקים</dt>
+    <dd>סוגרים אותה ומוחקים את הקובץ שהורדתם, ואת התיקייה <bdi dir="ltr">%LOCALAPPDATA%\Sapa</bdi>.</dd>
+  </dl>
+
+  <footer>ניסיתם? ספרו לי מה עבד ומה עצבן. <a href="https://alonzvisabag.github.io/#chat">אלון צבי סבג</a></footer>
+</main>
+<script>
+const onPhone = /iPhone|iPad|Android/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+document.getElementById("computer").hidden = onPhone;
+document.getElementById("phone").hidden = !onPhone;
+document.getElementById("send").onclick = async () => {
+  const url = location.origin + location.pathname;
+  try {
+    if (navigator.share) await navigator.share({ title: "Sapa", url });
+    else { await navigator.clipboard.writeText(url); document.getElementById("send").textContent = "הלינק הועתק"; }
+  } catch (error) {
+    if (error.name !== "AbortError") document.getElementById("sent").textContent = url;
+  }
+};
+</script>
+</body>
+</html>
