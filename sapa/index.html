@@ -18,7 +18,7 @@
 :root { --green: #10211c; --raised: #1c352c; --cream: #f5ecdc; --dim: #a9bdb3; --orange: #ff8352; }
 * { box-sizing: border-box; margin: 0; }
 body { background: var(--green); color: var(--cream); font: 400 1.06rem/1.6 Rubik, "Segoe UI", sans-serif; }
-main { max-width: 720px; margin: 0 auto; padding: 48px 22px 64px; }
+main { max-width: 720px; margin: 0 auto; padding: 48px 22px 80px; }
 header { text-align: center; }
 header img { width: 128px; height: 128px; border-radius: 30px; }
 h1 { font-size: clamp(2.3rem, 9vw, 4rem); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; margin: 22px 0 14px; text-wrap: balance; }
@@ -35,8 +35,6 @@ ol li::before { content: counter(n); width: 44px; height: 44px; border-radius: 5
 ol b { font-weight: 700; }
 ol p, dd { color: var(--dim); }
 dt { font-weight: 700; margin-top: 18px; }
-footer { margin-top: 60px; color: var(--dim); font-size: .92rem; text-align: center; }
-footer a { color: var(--cream); }
 [hidden] { display: none !important; }
 </style>
 </head>
@@ -59,7 +57,7 @@ footer a { color: var(--cream); }
   <h2>שלושה צעדים</h2>
   <ol>
     <li><div><b>מורידים ופותחים את הקובץ במחשב.</b>
-      <p>Windows יציג אזהרה, כי הקובץ עוד לא חתום דיגיטלית. אם קיבלתם את הלינק מאלון: ״מידע נוסף״ ואז ״הפעל בכל זאת״.</p></div></li>
+      <p>Windows יציג אזהרה, כי הקובץ עוד לא חתום דיגיטלית. כדי להמשיך: ״מידע נוסף״ ואז ״הפעל בכל זאת״.</p></div></li>
     <li><div><b>מאשרים את חומת האש.</b>
       <p>Windows ישאל אם לתת ל-Sapa גישה לרשת. בלי זה הפלאפון לא יצליח להגיע למחשב.</p></div></li>
     <li><div><b>סורקים את הקוד שעל המסך עם המצלמה.</b>
@@ -78,7 +76,6 @@ footer a { color: var(--cream); }
     <dd>סוגרים אותה ומוחקים את הקובץ שהורדתם, ואת התיקייה <bdi dir="ltr">%LOCALAPPDATA%\Sapa</bdi>.</dd>
   </dl>
 
-  <footer>ניסיתם? ספרו לי מה עבד ומה עצבן. <a href="https://alonzvisabag.github.io/#chat">אלון צבי סבג</a></footer>
 </main>
 <script>
 const onPhone = /iPhone|iPad|Android/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
